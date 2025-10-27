@@ -12,122 +12,298 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.75;
+            color: #444;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-size: 1.5em;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
         }
 
         .container {
             max-width: 800px;
             margin: 0 auto;
             background: white;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
             border-radius: 15px;
             overflow: hidden;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .header {
             background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
             color: white;
-            padding: 40px 30px;
+            padding: 50px 30px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
         }
 
         .header h1 {
             font-size: 2.5em;
             margin-bottom: 10px;
             font-weight: 300;
+            position: relative;
+            z-index: 1;
         }
 
         .header .subtitle {
             font-size: 1.1em;
-            opacity: 0.9;
+            opacity: 0.95;
             font-weight: 300;
+            position: relative;
+            z-index: 1;
         }
 
         .header .date {
             margin-top: 15px;
             font-size: 0.9em;
-            opacity: 0.8;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            padding: 25px 30px;
+        }
+
+        .toc h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .toc ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .toc a {
+            color: #3498db;
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .toc a:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
         }
 
         .content {
-            padding: 40px 30px;
+            padding: 50px 30px;
         }
 
         .section {
-            margin-bottom: 35px;
+            margin-bottom: 45px;
+            opacity: 0;
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+            }
         }
 
         .section h2 {
             color: #2c3e50;
-            font-size: 1.5em;
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #3498db;
-            font-weight: 400;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            font-weight: 500;
         }
 
         .section h3 {
             color: #34495e;
             font-size: 1.2em;
-            margin: 20px 0 10px 0;
+            margin: 25px 0 15px 0;
             font-weight: 500;
         }
 
-        .highlight-box {
-            background: #f8f9fa;
-            border-left: 4px solid #3498db;
-            padding: 20px;
+        .section p {
+            margin-bottom: 15px;
+        }
+
+        .section ul {
             margin: 15px 0;
-            border-radius: 0 8px 8px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .section ul li {
+            margin: 12px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .section ul li::before {
+            content: "•";
+            position: absolute;
+            left: 10px;
+            color: #3498db;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-left: 5px solid #3498db;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-box:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: translateX(3px);
+        }
+
+        .highlight-box ul li::before {
+            content: "→";
+            color: #3498db;
         }
 
         .privacy-promise {
             background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%);
-            border: 1px solid #c3e6cb;
-            border-radius: 10px;
-            padding: 25px;
-            margin: 20px 0;
+            border: 2px solid #c3e6cb;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
             text-align: center;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .privacy-promise:hover {
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.25);
+            transform: translateY(-2px);
         }
 
         .privacy-promise h3 {
             color: #155724;
-            font-size: 1.3em;
-            margin-bottom: 15px;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .privacy-promise > p {
+            color: #155724;
+            margin-bottom: 20px;
+            font-size: 1.05em;
         }
 
         .privacy-promise ul {
             list-style: none;
             text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
         .privacy-promise li {
-            margin: 8px 0;
+            margin: 12px 0;
             color: #155724;
             font-weight: 500;
+            padding-left: 30px;
         }
 
         .privacy-promise li:before {
-            content: "✓ ";
+            content: "✓";
             color: #28a745;
             font-weight: bold;
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
         }
 
         .do-not-collect {
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            border-radius: 8px;
-            padding: 20px;
-            margin: 15px 0;
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .do-not-collect:hover {
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.25);
+            transform: translateY(-2px);
         }
 
         .do-not-collect h3 {
-            color: #856404;
-            margin-bottom: 15px;
+            color: #664d03;
+            margin-bottom: 20px;
+            font-weight: 600;
         }
 
         .do-not-collect ul {
@@ -135,65 +311,92 @@
         }
 
         .do-not-collect li {
-            margin: 8px 0;
-            color: #856404;
+            margin: 12px 0;
+            color: #664d03;
+            padding-left: 30px;
         }
 
         .do-not-collect li:before {
-            content: "✗ ";
+            content: "✗";
             color: #dc3545;
             font-weight: bold;
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
         }
 
         .contact-info {
-            background: #e3f2fd;
-            border: 1px solid #bbdefb;
-            border-radius: 8px;
-            padding: 20px;
-            margin: 20px 0;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 2px solid #90caf9;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info:hover {
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.25);
+            transform: translateY(-2px);
         }
 
         .contact-info h3 {
             color: #0d47a1;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            font-weight: 600;
         }
 
         .contact-info p {
-            margin: 8px 0;
+            margin: 12px 0;
+            color: #1565c0;
         }
 
         .contact-info a {
             color: #1976d2;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
         }
 
         .contact-info a:hover {
-            text-decoration: underline;
+            color: #0d47a1;
+            border-bottom: 2px solid #0d47a1;
         }
 
         .footer {
-            background: #f8f9fa;
-            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px 30px;
             text-align: center;
-            border-top: 1px solid #dee2e6;
+            border-top: 2px solid #dee2e6;
         }
 
         .footer p {
             color: #6c757d;
-            font-size: 0.9em;
+            font-size: 0.95em;
+            margin: 10px 0;
         }
 
         .footer .flag {
-            font-size: 1.5em;
-            margin-top: 10px;
+            font-size: 2em;
+            margin-top: 15px;
+            animation: wave 2s ease infinite;
+            display: inline-block;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
         }
 
         .permissions-list {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 20px;
-            margin: 15px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
 
         .permissions-list ul {
@@ -201,59 +404,136 @@
         }
 
         .permissions-list li {
-            margin: 10px 0;
-            padding: 8px 0;
-            border-bottom: 1px solid #dee2e6;
+            margin: 15px 0;
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            background: white;
+            border-radius: 8px;
+            transition: all 0.3s ease;
         }
 
         .permissions-list li:last-child {
             border-bottom: none;
         }
 
+        .permissions-list li:hover {
+            background: #f8f9fa;
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
         .permissions-list li:before {
-            content: "📱 ";
-            margin-right: 8px;
+            content: "📱";
+            margin-right: 12px;
+            font-size: 1.2em;
         }
 
         @media (max-width: 768px) {
+            body {
+                padding: 10px 0;
+            }
+
             .container {
-                margin: 10px;
+                margin: 0 10px;
                 border-radius: 10px;
             }
 
             .header {
-                padding: 30px 20px;
+                padding: 35px 20px;
             }
 
             .header h1 {
-                font-size: 2em;
+                font-size: 1.8em;
+            }
+
+            .header .subtitle {
+                font-size: 1em;
+            }
+
+            .toc {
+                padding: 20px;
+            }
+
+            .toc ul {
+                grid-template-columns: 1fr;
             }
 
             .content {
-                padding: 30px 20px;
+                padding: 35px 20px;
             }
 
-            .privacy-promise {
+            .section h2 {
+                font-size: 1.4em;
+            }
+
+            .privacy-promise,
+            .contact-info,
+            .do-not-collect {
                 padding: 20px;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .back-to-top,
+            .toc {
+                display: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
             }
         }
     </style>
 </head>
 <body>
+    <div class="back-to-top" id="backToTop">↑</div>
+
     <div class="container">
         <div class="header">
             <h1>Privacy Policy</h1>
             <div class="subtitle">OffPrep - Pakistan's Ads-Free Offline Exam Preparation App</div>
-            <div class="date">Last Updated: October 27, 2023</div>
+            <div class="date">Last Updated: October 27, 2025</div>
+        </div>
+
+        <div class="toc">
+            <h3>Quick Navigation</h3>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#promise">Our Privacy Promise</a></li>
+                <li><a href="#no-collect">What We Don't Collect</a></li>
+                <li><a href="#local-storage">Local Storage</a></li>
+                <li><a href="#security">Data Security</a></li>
+                <li><a href="#third-party">Third-Party Services</a></li>
+                <li><a href="#permissions">Permissions</a></li>
+                <li><a href="#children">Children's Privacy</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
         </div>
 
         <div class="content">
-            <div class="section">
+            <div class="section" id="introduction">
                 <h2>Introduction</h2>
                 <p>Welcome to OffPrep - Pakistan's first completely ads-free offline exam preparation app. We are committed to protecting your privacy and ensuring transparency about how we handle your data. This Privacy Policy explains what data we collect, how we use it, and your rights regarding your data.</p>
             </div>
 
-            <div class="section">
+            <div class="section" id="promise">
                 <div class="privacy-promise">
                     <h3>Our Privacy Promise</h3>
                     <p><strong>OffPrep is designed with privacy as our top priority. We believe that your focus should be on learning, not on worrying about your personal data.</strong></p>
@@ -267,7 +547,7 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="no-collect">
                 <h2>Information We Do NOT Collect</h2>
                 <p>We want to be completely transparent about the data we do NOT collect:</p>
 
@@ -285,7 +565,7 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="local-storage">
                 <h2>Information Stored Locally</h2>
                 <p>OffPrep stores certain data locally on your device to provide a better user experience:</p>
 
@@ -301,19 +581,19 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="security">
                 <h2>Data Storage and Security</h2>
                 <div class="highlight-box">
                     <ul>
                         <li><strong>Local Storage:</strong> All data is stored locally on your device using SQLite database</li>
                         <li><strong>No Cloud Sync:</strong> We do not sync your data to any cloud service</li>
                         <li><strong>No Server Access:</strong> The app does not connect to any servers for data storage</li>
-                        <li><strong>Encryption:</strong> While we don't currently implement encryption, all data remains on your device</li>
+                        <li><strong>Device Security:</strong> Data security relies on your device's built-in security features</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="third-party">
                 <h2>Third-Party Services</h2>
                 <p>OffPrep does not use any third-party services that collect or process your data. This includes:</p>
                 <div class="highlight-box">
@@ -326,7 +606,7 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="permissions">
                 <h2>Permissions Required</h2>
                 <p>OffPrep only requests the minimum permissions necessary to function:</p>
 
@@ -338,34 +618,33 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="children">
                 <h2>Children's Privacy</h2>
                 <p>OffPrep is suitable for users of all ages, including children under 13. Since we do not collect any personal information, we are fully compliant with children's privacy protection regulations.</p>
             </div>
 
             <div class="section">
                 <h2>Changes to This Privacy Policy</h2>
-                <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated "Last Updated" date. Since we don't collect user data, we cannot notify users directly of changes.</p>
+                <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated "Last Updated" date. Since we don't collect user data, we cannot notify users directly of changes. We encourage you to review this policy periodically for any updates.</p>
             </div>
 
             <div class="section">
                 <h2>Your Rights</h2>
-                <p>Since we do not collect any personal data, there is no data to access, modify, or delete. However, you have complete control over the locally stored data:</p>
+                <p>Since we do not collect any personal data, there is no data to access, modify, or delete from our systems. However, you have complete control over the locally stored data:</p>
                 <div class="highlight-box">
                     <ul>
                         <li><strong>Access:</strong> You can view all your progress and bookmarks within the app</li>
-                        <li><strong>Delete:</strong> You can clear all app data through your device's app settings</li>
-                        <li><strong>Export:</strong> Currently, we do not offer an export feature, but all data is accessible within the app</li>
+                        <li><strong>Delete:</strong> You can clear all app data through your device's app settings or by uninstalling the app</li>
+                        <li><strong>Control:</strong> All data remains on your device under your complete control</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="contact">
                 <div class="contact-info">
                     <h3>Contact Us</h3>
                     <p>If you have any questions about this Privacy Policy or our privacy practices, please contact us:</p>
-                    <p><strong>Email:</strong> <a href="jbappstudio.apps@gmail.com">jbappstudio.apps@gmail.com</a></p>
-                    
+                    <p><strong>Email:</strong> <a href="mailto:jbappstudio.apps@gmail.com">jbappstudio.apps@gmail.com</a></p>
                     <p><strong>Response Time:</strong> We typically respond to privacy inquiries within 48 hours.</p>
                 </div>
             </div>
@@ -375,21 +654,56 @@
                 <div class="highlight-box">
                     <p><strong>Legal Basis:</strong> Since we do not collect any personal data, there is no legal basis required for data processing under GDPR or other privacy regulations.</p>
                     <p><strong>International Transfers:</strong> OffPrep does not transfer any data outside of your device. All data remains locally stored, so there are no international data transfers.</p>
-                    <p><strong>Retention:</strong> All data is stored on your device until you choose to delete it. We do not have any retention policies since we do not control your data.</p>
+                    <p><strong>Retention:</strong> All data is stored on your device until you choose to delete it. We do not have any retention policies since we do not control or access your data.</p>
                 </div>
             </div>
 
             <div class="section">
                 <h2>Complaints</h2>
-                <p>If you believe we have violated any privacy laws or regulations, please contact us first at <a href="mailto:jbappstudio.apps@gmail.com">jbappstudio.apps@gmail.com</a>. We will address your concerns promptly.</p>
+                <p>If you believe we have violated any privacy laws or regulations, please contact us first at <a href="mailto:jbappstudio.apps@gmail.com" style="color: #3498db; font-weight: 600;">jbappstudio.apps@gmail.com</a>. We will address your concerns promptly and work to resolve any issues.</p>
             </div>
         </div>
 
         <div class="footer">
             <p><strong>Thank you for choosing OffPrep. Your privacy is our priority, and we're committed to maintaining your trust.</strong></p>
-            <p>*This Privacy Policy was last updated on October 27, 2023.*</p>
+            <p>This Privacy Policy was last updated on October 27, 2025.</p>
             <div class="flag">🇵🇰</div>
+            <p style="margin-top: 15px; font-size: 0.85em;">Made with ❤️ for Pakistani students</p>
         </div>
     </div>
+
+    <script>
+        // Back to top functionality
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
